@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Book & Review Website</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 16pt;
+        }
+        .nav-container {
+            display: flex;
+            gap: 15px;
+        }
+        select {
+            padding: 8px 12px;
+            font-size: 11pt;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background-color: white;
+            cursor: pointer;
+            min-width: 320px;
+        }
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        .home-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11pt;
+            text-decoration: none;
+        }
+        .home-btn:hover {
+            background-color: #2980b9;
+        }
+        .iframe-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #ffffff;
+        }
+    </style>
+    <script>
+        function navigateToSection(url) {
+            if (url) {
+                document.getElementById('content-frame').src = url;
+            }
+        }
+        function resetMenu() {
+            document.getElementById('menu-select').selectedIndex = 0;
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>Dashboard E-Book & Review</h1>
+    <div class="nav-container">
+        <a href="cover.html" target="content-frame" class="home-btn" onclick="resetMenu()">Homepage / Cover</a>
+        
+        <select id="menu-select" onchange="navigateToSection(this.value)">
+            <option value="" disabled selected> Pilih Konten... </option>
+            
+            <optgroup label="📂 SERI E-BOOK HADIS (HTML)">
+                <option value="kata-pengantar.html">Kata Pengantar</option>
+                <option value="prinsip-dasar.html">Bab I - 1. Prinsip Dasar Pendidikan Tanpa Kekerasan</option>
+                <option value="nilai-humanis.html">Bab I - 2. Nilai Humanis dalam Pendidikan</option>
+                <option value="konsep-ketegasan.html">Bab II - 1. Konsep Ketegasan dalam Pendidikan</option>
+                <option value="pembentukan-karakter.html">Bab II - 3. Ketegasan dalam Pembentukan Karakter</option>
+                <option value="keteladanan-pendidik.html">Bab III - 1. Keteladanan Pendidik</option>
+                <option value="hubungan-sosial.html">Bab III - 2. Hubungan Sosial dalam Pendidikan</option>
+                <option value="dampak-humanis.html">Bab IV - 1. Dampak Pendidikan Humanis</option>
+                <option value="tujuan-pendidikan.html">Bab IV - 2. Tujuan Pendidikan dalam Hadis</option>
+                <option value="sinopsis.html">Sinopsis & Profil Penulis</option>
+            </optgroup>
+            
+            <optgroup label="📄 REVIEW WEBSITE & APLIKASI (PDF)">
+                <option value="Review Website 1.pdf">Review Website 1 - Al-Marji'</option>
+                <option value="Review Website 2.pdf">Review Website 2 - Hadits.Id</option>
+                <option value="Review Website 3.pdf">Review Website 3 - Hadits Tazkia</option>
+                <option value="Review Aplikasi Android Al-Mausu'ah Al-Haditsiyyah (Durar Al-Saniyyah).pdf">Review Aplikasi 4 - Al-Mausu'ah Al-Haditsiyyah</option>
+                <option value="Review Aplikasi Desktop Maktabah Syamilah.pdf">Review Aplikasi 5 - Maktabah Syamilah</option>
+            </optgroup>
+        </select>
+    </div>
+</header>
+
+<div class="iframe-container">
+    <iframe src="cover.html" name="content-frame" id="content-frame"></iframe>
+</div>
+
+</body>
+</html>
